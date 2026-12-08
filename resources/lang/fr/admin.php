@@ -18,6 +18,14 @@ return [
             'imported' => "Afficher les avis importés dans la liste",
             'average' => "Compter les avis importés dans la note moyenne",
         ],
+        'limits' => [
+            'title' => "Limites",
+            'max-reviews' => "Nombre maximum d'avis par utilisateur",
+            'max-reviews-info' => "Mettre 0 pour aucune limite.",
+            'cooldown' => "Délai entre deux avis",
+            'cooldown-info' => "Nombre de jours minimum avant qu'un utilisateur puisse publier un nouvel avis. Mettre 0 pour désactiver.",
+            'days' => "jours",
+        ],
     ],
     'sources' => [
         'title' => "Sources d'import",

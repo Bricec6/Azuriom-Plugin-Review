@@ -24,6 +24,7 @@ return [
         'confirm' => 'Are you sure you want to delete this review?'
     ],
     'validation' => [
-        'max-reviews' => 'You can only add a maximum of :count review.',
+        'max-reviews' => '{1} You can only add a maximum of :count review.|[2,*] You can only add a maximum of :count reviews.',
+        'cooldown' => 'You must wait until :date before posting a new review.',
     ]
 ];
