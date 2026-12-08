@@ -15,9 +15,20 @@ class ReviewController extends Controller
     public function store(ReviewRequest $request)
     {
         $user = auth()->user();
+        $userReviews = Review::local()->where('author_id', $user->id);
+        $maxReviews = (int) setting('review.max-reviews', 1);
 
-        if (Review::where('author_id', $user->id)->count() >= 1) {
-            return back()->with('error', trans('review::messages.validation.max-reviews', ['count' => 1]));
+        if ($maxReviews > 0 && (clone $userReviews)->count() >= $maxReviews) {
+            return back()->with('error', trans_choice('review::messages.validation.max-reviews', $maxReviews, ['count' => $maxReviews]));
+        }
+
+        $cooldownDays = (int) setting('review.cooldown-days', 0);
+        $lastReview = $cooldownDays > 0 ? (clone $userReviews)->latest()->first() : null;
+
+        if ($lastReview !== null && $lastReview->created_at->copy()->addDays($cooldownDays)->isFuture()) {
+            return back()->withInput()->with('error', trans('review::messages.validation.cooldown', [
+                'date' => format_date($lastReview->created_at->copy()->addDays($cooldownDays), true),
+            ]));
         }
 
         Review::create($request->validated());

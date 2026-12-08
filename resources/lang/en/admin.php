@@ -18,6 +18,14 @@ return [
             'imported' => "Display imported reviews in the list",
             'average' => "Include imported reviews in the average rating",
         ],
+        'limits' => [
+            'title' => "Limits",
+            'max-reviews' => "Maximum reviews per user",
+            'max-reviews-info' => "Set to 0 for no limit.",
+            'cooldown' => "Delay between two reviews",
+            'cooldown-info' => "Minimum number of days a user must wait before posting another review. Set to 0 to disable.",
+            'days' => "days",
+        ],
     ],
     'sources' => [
         'title' => "Import sources",

@@ -32,6 +32,39 @@
             </div>
         </div>
 
+        <div class="card shadow mb-4">
+            <div class="card-body">
+                <h2 class="h5 card-title">{{ trans('review::admin.settings.limits.title') }}</h2>
+
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label" for="maxReviewsInput">{{ trans('review::admin.settings.limits.max-reviews') }}</label>
+                        <input type="number" class="form-control @error('max-reviews') is-invalid @enderror" id="maxReviewsInput"
+                               name="max-reviews" min="0" max="1000" value="{{ old('max-reviews', $maxReviews) }}" required>
+                        <div class="form-text">{{ trans('review::admin.settings.limits.max-reviews-info') }}</div>
+
+                        @error('max-reviews')
+                        <span class="invalid-feedback" role="alert"><strong>{{ $message }}</strong></span>
+                        @enderror
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label" for="cooldownDaysInput">{{ trans('review::admin.settings.limits.cooldown') }}</label>
+                        <div class="input-group @error('cooldown-days') has-validation @enderror">
+                            <input type="number" class="form-control @error('cooldown-days') is-invalid @enderror" id="cooldownDaysInput"
+                                   name="cooldown-days" min="0" max="3650" value="{{ old('cooldown-days', $cooldownDays) }}" required>
+                            <span class="input-group-text">{{ trans('review::admin.settings.limits.days') }}</span>
+
+                            @error('cooldown-days')
+                            <span class="invalid-feedback" role="alert"><strong>{{ $message }}</strong></span>
+                            @enderror
+                        </div>
+                        <div class="form-text">{{ trans('review::admin.settings.limits.cooldown-info') }}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         <button type="submit" class="btn btn-primary">
             <i class="bi bi-save"></i> {{ trans('messages.actions.save') }}
         </button>

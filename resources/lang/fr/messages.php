@@ -25,5 +25,6 @@ return [
     ],
     'validation' => [
         'max-reviews' => "Vous ne pouvez ajouter qu'un maximum de :count avis.",
+        'cooldown' => "Vous devez attendre le :date avant de publier un nouvel avis.",
     ]
 ];
